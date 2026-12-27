@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p id="msg" role="status"></p>
+
+  <form id="register" data-view="register" novalidate hidden>
+    <h1>Create your account</h1>
+    <label>Full name <input name="name" autocomplete="name"></label>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password"></label>
+    <meter max="5" value="0" aria-label="Password strength"></meter>
+    <small>8+ characters with upper case, lower case, a number and a symbol.</small>
+    <label>Confirm password <input name="confirmPassword" type="password" autocomplete="new-password"></label>
+    <button>Sign up</button>
+    <a href="#login">I already have an account</a>
+  </form>
+
+  <form id="login" data-view="login" novalidate hidden>
+    <h1>Log in</h1>
+    <label>Email <input name="email" type="email" autocomplete="email"></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password"></label>
+    <button>Log in</button>
+    <a href="#register">Create an account</a>
+    <a href="#forgot">Forgot password?</a>
+  </form>
+
+  <form id="forgot" data-view="forgot" novalidate hidden>
+    <h1>Reset password</h1>
+    <label>Email <input name="email" type="email"></label>
+    <button>Get reset link</button>
+    <a href="#login">Back to log in</a>
+  </form>
+
+  <form id="reset" data-view="reset" novalidate hidden>
+    <h1>Choose a new password</h1>
+    <label>New password <input name="password" type="password" autocomplete="new-password"></label>
+    <meter max="5" value="0" aria-label="Password strength"></meter>
+    <label>Confirm password <input name="confirmPassword" type="password" autocomplete="new-password"></label>
+    <button>Update password</button>
+  </form>
+
+  <section data-view="dashboard" hidden>
+    <h1 id="welcome"></h1>
+    <p id="details"></p>
+    <form id="profile" novalidate>
+      <label>Full name <input name="name"></label>
+      <label>Email <input name="email" type="email"></label>
+      <label>Current password (only to change email) <input name="currentPassword" type="password"></label>
+      <button>Save profile</button>
+    </form>
+    <div id="admin" hidden><h2>All users</h2><ul id="users"></ul></div>
+    <button id="logout" type="button">Log out</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
